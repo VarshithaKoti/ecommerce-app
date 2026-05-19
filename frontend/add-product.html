@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Product</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= LOGIN CHECK ================= -->
+<script>
+const token = localStorage.getItem("token");
+
+if (!token) {
+  alert("Please login first 🔒");
+  window.location.href = "login.html";
+}
+</script>
+
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+  <h2>➕ Add Product</h2>
+
+  <div>
+    <a href="index.html">Home</a>
+    <a href="products.html">Products</a>
+    <a href="cart.html">Cart 🛒</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</div>
+
+
+<!-- ================= FORM ================= -->
+<div class="hero">
+
+  <h2>✨ Add New Product</h2>
+
+  <input id="name" placeholder="Product Name"><br><br>
+  <input id="price" placeholder="Price"><br><br>
+  <input id="description" placeholder="Description"><br><br>
+  <input id="image" placeholder="Image URL (optional)"><br><br>
+
+  <button class="btn" onclick="addProduct()" id="btn">
+    Add Product
+  </button>
+
+  <p id="msg"></p>
+
+</div>
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+function logout() {
+  localStorage.removeItem("token");
+  window.location.href = "login.html";
+}
+
+
+async function addProduct() {
+
+  const name = document.getElementById("name").value;
+  const price = document.getElementById("price").value;
+  const description = document.getElementById("description").value;
+  const image = document.getElementById("image").value;
+
+  const msg = document.getElementById("msg");
+  const btn = document.getElementById("btn");
+
+  // ================= VALIDATION =================
+  if (!name || !price || !description) {
+    msg.innerText = "❌ Please fill all required fields";
+    msg.style.color = "red";
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = "Adding... ⏳";
+
+  try {
+    const res = await fetch("http://localhost:5000/api/products", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        name,
+        price,
+        description,
+        image
+      })
+    });
+
+    const data = await res.json();
+
+    if (res.ok) {
+
+      msg.innerText = "✅ Product Added Successfully!";
+      msg.style.color = "lightgreen";
+
+      // clear form
+      document.getElementById("name").value = "";
+      document.getElementById("price").value = "";
+      document.getElementById("description").value = "";
+      document.getElementById("image").value = "";
+
+      // redirect after 1.5 sec
+      setTimeout(() => {
+        window.location.href = "products.html";
+      }, 1500);
+
+    } else {
+      msg.innerText = data.error || "❌ Error adding product";
+      msg.style.color = "red";
+    }
+
+  } catch (err) {
+    console.log(err);
+    msg.innerText = "❌ Server not connected";
+    msg.style.color = "red";
+  }
+
+  btn.disabled = false;
+  btn.innerText = "Add Product";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Products</title>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+
+  <h2>🛍️ My Shop</h2>
+
+  <div>
+
+    <a href="index.html">Home</a>
+
+    <a href="cart.html">Cart 🛒</a>
+
+    <a href="profile.html">👤 Profile</a>
+
+    <a href="add-product.html">➕ Add Product</a>
+
+    <a href="#" onclick="logout()">Logout</a>
+
+  </div>
+
+</div>
+
+
+<!-- ================= HERO ================= -->
+<div class="hero" style="min-height:40vh;">
+
+  <h1>🔥 Explore Products</h1>
+
+  <p>Shop by categories</p>
+
+</div>
+
+
+<!-- ================= SEARCH ================= -->
+<div style="text-align:center; margin-bottom:20px;">
+
+  <input
+    type="text"
+    id="searchInput"
+    placeholder="🔍 Search products..."
+    onkeyup="searchProducts()"
+  >
+
+</div>
+
+
+<!-- ================= CATEGORIES ================= -->
+<div
+  style="
+    display:flex;
+    justify-content:center;
+    gap:15px;
+    flex-wrap:wrap;
+    margin-bottom:30px;
+  "
+>
+
+  <button class="btn" onclick="filterCategory('all')">
+    All
+  </button>
+
+  <button class="btn" onclick="filterCategory('men')">
+    👔 Men
+  </button>
+
+  <button class="btn" onclick="filterCategory('women')">
+    👗 Women
+  </button>
+
+  <button class="btn" onclick="filterCategory('kids')">
+    🧸 Kids
+  </button>
+
+  <button class="btn" onclick="filterCategory('jewellery')">
+    💍 Jewellery
+  </button>
+
+</div>
+
+
+<!-- ================= PRODUCTS ================= -->
+<div id="products" class="container"></div>
+
+
+<script src="app.js"></script>
+
+<script>
+
+function searchProducts() {
+
+  const input =
+    document.getElementById("searchInput")
+    .value
+    .toLowerCase();
+
+  const cards =
+    document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+
+    const text =
+      card.innerText.toLowerCase();
+
+    if (text.includes(input)) {
+
+      card.style.display = "block";
+
+    } else {
+
+      card.style.display = "none";
+    }
+
+  });
+}
+
+
+// ================= FILTER CATEGORY =================
+function filterCategory(category) {
+
+  const cards =
+    document.querySelectorAll(".card");
+
+  cards.forEach(card => {
+
+    const productCategory =
+      card.getAttribute("data-category");
+
+    if (
+      category === "all" ||
+      productCategory === category
+    ) {
+
+      card.style.display = "block";
+
+    } else {
+
+      card.style.display = "none";
+    }
+
+  });
+}
+
+
+// ================= LOGOUT =================
+function logout() {
+
+  localStorage.removeItem("token");
+
+  localStorage.removeItem("user");
+
+  localStorage.removeItem("cart");
+
+  window.location.href = "login.html";
+}
+
+</script>
+
+</body>
+</html>

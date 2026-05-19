@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Login</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+<div class="navbar">
+
+  <h2>🔐 Login</h2>
+
+  <div>
+    <a href="index.html">Home</a>
+    <a href="register.html">Register</a>
+  </div>
+
+</div>
+
+
+<!-- ================= LOGIN SECTION ================= -->
+<div class="hero">
+
+  <div class="card" style="width:350px;">
+
+    <h1>Welcome Back 👋</h1>
+
+    <p>
+      Login to continue shopping
+    </p>
+
+    <input
+      id="email"
+      type="email"
+      placeholder="Enter Email"
+    >
+
+    <br><br>
+
+    <input
+      id="password"
+      type="password"
+      placeholder="Enter Password"
+    >
+
+    <br><br>
+
+    <button
+      class="btn"
+      onclick="login()"
+    >
+      Login 🚀
+    </button>
+
+    <br><br>
+
+    <p id="msg"></p>
+
+    <p>
+      Don't have an account?
+
+      <a
+        href="register.html"
+        style="color:#00c6ff;"
+      >
+        Register
+      </a>
+    </p>
+
+  </div>
+
+</div>
+
+
+<!-- ================= SCRIPT ================= -->
+<script>
+
+async function login() {
+
+  const email =
+    document.getElementById("email").value;
+
+  const password =
+    document.getElementById("password").value;
+
+  const msg =
+    document.getElementById("msg");
+
+
+  // ================= VALIDATION =================
+  if (!email || !password) {
+
+    msg.style.color = "red";
+
+    msg.innerText =
+      "❌ Please enter email and password";
+
+    return;
+  }
+
+
+  try {
+
+    const res = await fetch(
+      "http://localhost:5000/api/auth/login",
+      {
+        method: "POST",
+
+        headers: {
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          email,
+          password
+        })
+      }
+    );
+
+    const data = await res.json();
+
+
+    // ================= SUCCESS =================
+    if (res.ok) {
+
+      // save token
+      localStorage.setItem(
+        "token",
+        data.token
+      );
+
+      // save user
+      localStorage.setItem(
+        "user",
+        JSON.stringify(data.user)
+      );
+
+      msg.style.color = "lightgreen";
+
+      msg.innerText =
+        "✅ Login successful... Redirecting";
+
+
+      // redirect to profile
+      setTimeout(() => {
+
+        window.location.href =
+          "profile.html";
+
+      }, 1000);
+
+    }
+
+    // ================= ERROR =================
+    else {
+
+      msg.style.color = "red";
+
+      msg.innerText =
+        data.message || "Login failed ❌";
+    }
+
+  }
+
+  catch (err) {
+
+    console.log(err);
+
+    msg.style.color = "red";
+
+    msg.innerText =
+      "❌ Server error";
+  }
+}
+
+</script>
+
+</body>
+</html>

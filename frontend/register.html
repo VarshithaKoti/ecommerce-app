@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Register</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="navbar">
+  <h2>Register</h2>
+  <div>
+    <a href="index.html">Home</a>
+    <a href="login.html">Login</a>
+  </div>
+</div>
+
+<div class="hero">
+  <h2>Register</h2>
+
+  <input placeholder="Name" id="name" /><br><br>
+  <input placeholder="Email" id="email" /><br><br>
+  <input placeholder="Password" id="password" type="password" /><br><br>
+
+  <button class="btn" onclick="register()">Register</button>
+</div>
+
+<script>
+async function register() {
+  await fetch("http://localhost:5000/api/auth/register", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      name: name.value,
+      email: email.value,
+      password: password.value
+    })
+  });
+
+  alert("Registered successfully");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
